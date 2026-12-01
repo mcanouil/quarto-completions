@@ -20,12 +20,17 @@ project:
     - install.ps1
     - completions/**
     - assets/icons/*.png
+  # Generates changelog.qmd from CHANGELOG.md and _atelier-version.yml from
+  # CITATION.cff, and removes both afterwards.
+  # The leading ./ is required; a bare name fails to spawn. The scripts live in
+  # _scripts/, whose leading underscore keeps Quarto from treating it as
+  # content.
+  pre-render: ./_scripts/pre-render.sh
+  post-render: ./_scripts/post-render.sh
 
 website:
   title: "Quarto Completions"
   description: "Shell completions for the Quarto CLI: bash, zsh, fish, and PowerShell, with a one-line installer."
-  # No trailing slash: Quarto builds the social image URL by concatenating this
-  # with a leading-slash image path, without normalising.
   site-url: &site-url "https://m.canouil.dev/quarto-completions"
   repo-url: https://github.com/mcanouil/quarto-completions
   # The Quarto project root is docs/, so the edit and issue links atelier turns
@@ -33,12 +38,12 @@ website:
   # and 404.
   repo-subdir: docs
   favicon: favicon.ico
-  # The leading slash marks a project-relative path, which Quarto turns into
+  # The path is project-relative, which Quarto turns into
   # `<site-url>/assets/social/og-image.png` and measures to fill the image width
   # and height tags. The card inherits into both Open Graph and the Twitter
   # card, which atelier switches on; no `creator` or `site` handles, since there
   # is no X account to name.
-  image: /assets/social/og-image.png
+  image: assets/social/og-image.png
   image-alt: "The Quarto Completions mark, a circle of four quadrants with the fourth drawn as a dashed green outline, above the words quarto completions on a near-black background."
   # Every external link here carries `target` and `rel` explicitly. Overriding
   # `left` and `center` replaces atelier's own strings, which carry them, and
@@ -64,6 +69,14 @@ website:
       - href: "#gitlink-widget"
         aria-label: "GitHub"
 
+# Sets `extensions.atelier.version`, the version atelier shows beside the site
+# title. _scripts/pre-render.sh writes the file from CITATION.cff, and
+# _scripts/post-render.sh removes it. Quarto re-reads the configuration after
+# pre-render, and a missing file is skipped, so a render with no version source
+# still works.
+metadata-files:
+  - _atelier-version.yml
+
 brand: _brand.yml
 
 # The `atelier` project type sets `format: atelier-html`. Declaring `html` here
@@ -83,16 +96,6 @@ format:
         - assets/stylesheets/theme.scss
       dark:
         - assets/stylesheets/theme.scss
-
-# Named as bare strings, not as `{path:, at:}` entries. Quarto applies an `at`
-# given here to every filter the extension contributes, not just the one it
-# looks like it names: `resolveFilterExtension` spreads `at: filter.at` over the
-# whole contributed list. code-window contributes `main.lua` at pre-quarto and a
-# Typst hot-fix at post-quarto, and naming a stage would drag the second one
-# forward with the first. A bare string keeps each extension's own staging.
-filters:
-  - code-window
-  - gitlink
 
 # `{{< channels >}}` on the Shells page, reading `completions/` at render time.
 # The leading underscore keeps Quarto from treating the file as project input.
