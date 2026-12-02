@@ -152,7 +152,10 @@ jobs:
         with:
           version: pre-release
 
+      # Quarto cannot start the shell pre-render script on Windows, and the site
+      # is built on Linux when it is published.
       - name: Render the site
+        if: runner.os != 'Windows'
         run: quarto render docs
 
       - name: Installer end to end (POSIX shells)
