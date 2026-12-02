@@ -145,6 +145,13 @@ jobs:
           bash tests/completions.sh docs/completions/release
           bash tests/completions.sh docs/completions/dev
 
+      # The site uses Atelier, which needs Quarto 1.12.1 or newer, and the
+      # release channel is older. The steps above keep testing the release.
+      - name: Setup Quarto pre-release for the site
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: pre-release
+
       - name: Render the site
         run: quarto render docs
 
