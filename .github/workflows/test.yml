@@ -148,15 +148,11 @@ jobs:
       # The site uses Atelier, which needs Quarto 1.12.1 or newer, and the
       # release channel is older. The steps above keep testing the release.
       - name: Setup Quarto pre-release for the site
-        if: runner.os == 'Linux'
         uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: pre-release
 
-      # Quarto cannot start the shell pre-render script on Windows, and the site
-      # is built on Linux when it is published, so only Linux renders it.
       - name: Render the site
-        if: runner.os == 'Linux'
         run: quarto render docs
 
       - name: Installer end to end (POSIX shells)

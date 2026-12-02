@@ -22,11 +22,13 @@ project:
     - assets/icons/*.png
   # Generates changelog.qmd from CHANGELOG.md and _atelier-version.yml from
   # CITATION.cff, and removes both afterwards.
-  # The leading ./ is required; a bare name fails to spawn. The scripts live in
+  # Quarto starts a script with no known extension as a program, and Windows
+  # cannot start a .sh file as a program. The bash prefix makes Quarto start
+  # bash on every platform. On Windows, bash is Git Bash. The scripts live in
   # _scripts/, whose leading underscore keeps Quarto from treating it as
   # content.
-  pre-render: ./_scripts/pre-render.sh
-  post-render: ./_scripts/post-render.sh
+  pre-render: bash ./_scripts/pre-render.sh
+  post-render: bash ./_scripts/post-render.sh
 
 website:
   title: "Quarto Completions"
