@@ -3,14 +3,14 @@
   "channel": "dev",
   "source": {
     "branch": "main",
-    "commit": "9645858036b86806ebc8f77654e9a935a77c582b"
+    "commit": "3884a5a2af5e4e485c86ae6536ea93ac3cd06246"
   },
-  "generated": "2026-12-07",
+  "generated": "2026-12-14",
   "files": {
-    "quarto.bash": "de12ddecceee9b5b635c0dfb7449a230cda28238690f2286f5e6a3fbc1f5de0f",
-    "_quarto": "573fd54a481d0d3be95ba8eca323a4af7990200e7b5c4218841e92cc1a562f77",
-    "quarto.fish": "2e31fd8a4cb09adc837107a31fcc515cd7570b8b8b8ba74cc19920bea361eae1",
-    "quarto.ps1": "d3858a3657803037035b465e57d0d4c58952172884de75d35f1a9da847b2efb5",
-    "spec.json": "1993b0c6ca2014caa81d8f516c240d670c5d9e1af02491cb24a89a522a384611"
+    "quarto.bash": "155b0b6307da59afe23b1f1a32eb14a8fff155cc881b697fb0ca77cd06e39d98",
+    "_quarto": "6a319d6602ee3583867e345b94731cbae4da8374811118a4fef8c5a0e2e40df9",
+    "quarto.fish": "6edeb89d78eefc04619857ae2003531b6d7f377f612b96f7e5f6a9230318a682",
+    "quarto.ps1": "285baee0f2b293ecf48eae7f63098146ed6d12459c865e21e789fad09629952d",
+    "spec.json": "72c67f375a21cd8e295c92ccbe5ffe6392ad74578f44649cc69b558f3756abd0"
   }
 }
