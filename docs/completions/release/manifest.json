@@ -1,15 +1,15 @@
 {
-  "quartoVersion": "1.11.9",
+  "quartoVersion": "1.11.10",
   "channel": "release",
   "source": {
-    "tag": "v1.11.9"
+    "tag": "v1.11.10"
   },
-  "generated": "2026-12-21",
+  "generated": "2026-12-28",
   "files": {
-    "quarto.bash": "4088e9136d286c59282bcaaf1b81523b8120512c084ea8a529d4ed19d3d78d98",
-    "_quarto": "fe693488f3dccb19b62b2c01914d9f8a0af59a8e351318d83e4251dd0a69c863",
-    "quarto.fish": "143c47facb56c61b94e500bcf147ab4aebecd5974f1329cc2e9ec835729e2357",
-    "quarto.ps1": "36d3a1497de148db1a693a9bc67de679fd1b03d7330b4df3ff4520d77d70cb28",
-    "spec.json": "50c4ef138846d08dd93359e67fee399726e6c1ff47d46b17ddd80a462fa477f6"
+    "quarto.bash": "7b9824271579f38fb029e61a9024146bdf5c14652c2bac82e92e769c69635963",
+    "_quarto": "33342dde7b2dd31cc8db98944302d50e080cff34b93fd072227a15635f730322",
+    "quarto.fish": "80177624632a66fedca06f8b900d217f9ec369bb8513b48a4dc272c94dcc4306",
+    "quarto.ps1": "557165a99df58df81b6f450daa574f79653f0e3a53c9a22a558247977abed43a",
+    "spec.json": "6ec1871ff5eb787c75cf31d7dcd025aeecfefb7789fcf6e10dc97157b73a41f3"
   }
 }

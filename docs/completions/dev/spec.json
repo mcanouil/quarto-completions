@@ -3,7 +3,7 @@
   "channel": "dev",
   "source": {
     "branch": "main",
-    "commit": "fff52fa75ca5089c566929e7ff75c09d3fd77de3"
+    "commit": "aef946894558c82f83992fd814426b7b83e94b8b"
   },
   "root": {
     "path": [],
@@ -88,7 +88,7 @@
           },
           {
             "long": "--output-dir",
-            "description": "Write output to DIR (path is input/project relative)",
+            "description": "Write output to DIR (path is input/project relative). When DIR is a subdirectory of the project, or of the input's directory for a single file, its contents may be deleted before the render (see --no-clean).",
             "kind": "dir"
           },
           {
@@ -399,7 +399,7 @@
           {
             "long": "--host",
             "placeholder": "host",
-            "description": "Hostname to bind to (defaults to 127.0.0.1)",
+            "description": "Hostname to bind to (defaults to 127.0.0.1). A preview bound beyond localhost is unauthenticated: anyone who can reach it can view its pages, trigger renders and stop it.",
             "kind": "value"
           },
           {

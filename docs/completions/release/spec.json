@@ -1,8 +1,8 @@
 {
-  "quartoVersion": "1.11.9",
+  "quartoVersion": "1.11.10",
   "channel": "release",
   "source": {
-    "tag": "v1.11.9"
+    "tag": "v1.11.10"
   },
   "root": {
     "path": [],
@@ -398,7 +398,7 @@
           {
             "long": "--host",
             "placeholder": "host",
-            "description": "Hostname to bind to (defaults to 127.0.0.1)",
+            "description": "Hostname to bind to (defaults to 127.0.0.1). A preview bound beyond localhost is unauthenticated: anyone who can reach it can view its pages, trigger renders and stop it.",
             "kind": "value"
           },
           {
